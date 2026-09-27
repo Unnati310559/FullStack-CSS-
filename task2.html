@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Product Listing</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F8FAFC;
+            color: #111827;
+        }
+
+        .container {
+            width: 100%;
+            padding: 16px;
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            font-size: 14px;
+            color: #6B7280;
+        }
+
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 32px;
+        }
+
+        .filter-sidebar {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 20px;
+            height: fit-content;
+        }
+
+        .filter-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .filter-section {
+            margin-bottom: 24px;
+        }
+
+        .filter-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #6B7280;
+        }
+
+        .filter-option input {
+            width: 15px;
+            height: 15px;
+        }
+
+        .filter-button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #2563EB;
+            color: white;
+            cursor: pointer;
+        }
+
+        .products-area {
+            min-width: 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            min-width: 0;
+            height: 400px;
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 16px;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: #F8FAFC;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .product-category {
+            height: 14px;
+            width: 70px;
+            background: #E5E7EB;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            height: 20px;
+            width: 80%;
+            background: #E5E7EB;
+            margin-bottom: 10px;
+        }
+
+        .product-rating {
+            height: 14px;
+            width: 100px;
+            background: #E5E7EB;
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            height: 22px;
+            width: 90px;
+            background: #E5E7EB;
+            margin-bottom: 16px;
+        }
+
+        .cart-button {
+            width: 100%;
+            height: 40px;
+            margin-top: auto;
+            border: none;
+            border-radius: 6px;
+            background: #2563EB;
+        }
+
+        @media (min-width: 1280px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .shop-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .filter-sidebar {
+                width: 100%;
+            }
+
+            .filter-section {
+                display: inline-block;
+                vertical-align: top;
+                margin-right: 30px;
+            }
+
+            .filter-button {
+                width: auto;
+                padding: 10px 24px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 639px) {
+            .container {
+                padding: 12px;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .filter-sidebar {
+                display: none;
+            }
+
+            .shop-layout {
+                display: block;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .product-card {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h1>E-Commerce Product Listing</h1>
+            <p>Create a responsive product catalogue using CSS Grid for products and Flexbox inside each product card.</p>
+        </div>
+
+        <div class="shop-layout">
+
+            <aside class="filter-sidebar">
+
+                <h2 class="filter-title">Filters</h2>
+
+                <div class="filter-section">
+                    <h3>Category</h3>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        Laptops
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        Desktops
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        Tablets
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        Accessories
+                    </label>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Price Range</h3>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        ₹0 - ₹25,000
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        ₹25,000 - ₹50,000
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        ₹50,000 - ₹75,000
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        ₹75,000+
+                    </label>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Brand</h3>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        Dell
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        HP
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        Lenovo
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox">
+                        Apple
+                    </label>
+                </div>
+
+                <button class="filter-button">
+                    Apply Filters
+                </button>
+
+            </aside>
+
+            <main class="products-area">
+
+                <div class="products-grid">
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-category"></div>
+                        <div class="product-name"></div>
+                        <div class="product-rating"></div>
+                        <div class="product-price"></div>
+                        <button class="cart-button"></button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-category"></div>
+                        <div class="product-name"></div>
+                        <div class="product-rating"></div>
+                        <div class="product-price"></div>
+                        <button class="cart-button"></button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-category"></div>
+                        <div class="product-name"></div>
+                        <div class="product-rating"></div>
+                        <div class="product-price"></div>
+                        <button class="cart-button"></button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-category"></div>
+                        <div class="product-name"></div>
+                        <div class="product-rating"></div>
+                        <div class="product-price"></div>
+                        <button class="cart-button"></button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-category"></div>
+                        <div class="product-name"></div>
+                        <div class="product-rating"></div>
+                        <div class="product-price"></div>
+                        <button class="cart-button"></button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-category"></div>
+                        <div class="product-name"></div>
+                        <div class="product-rating"></div>
+                        <div class="product-price"></div>
+                        <button class="cart-button"></button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-category"></div>
+                        <div class="product-name"></div>
+                        <div class="product-rating"></div>
+                        <div class="product-price"></div>
+                        <button class="cart-button"></button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image"></div>
+                        <div class="product-category"></div>
+                        <div class="product-name"></div>
+                        <div class="product-rating"></div>
+                        <div class="product-price"></div>
+                        <button class="cart-button"></button>
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

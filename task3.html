@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Analytics Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F1F5F9;
+            color: #0F172A;
+        }
+
+        .dashboard {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 240px;
+            min-width: 240px;
+            height: 100vh;
+            background: #0F172A;
+            color: #CBD5E1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 16px;
+            position: sticky;
+            top: 0;
+        }
+
+        .logo {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #4F46E5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item {
+            height: 42px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px;
+            border-radius: 8px;
+            color: #CBD5E1;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-item.active {
+            background: #4F46E5;
+            color: white;
+        }
+
+        .sidebar-user {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 4px;
+        }
+
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .sidebar-user strong {
+            display: block;
+            color: white;
+            font-size: 13px;
+        }
+
+        .sidebar-user small {
+            color: #94A3B8;
+            font-size: 11px;
+        }
+
+        .main-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .header {
+            height: 64px;
+            background: white;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-left,
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            width: 280px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #94A3B8;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .header-right {
+            gap: 20px;
+        }
+
+        .header-icon {
+            border: none;
+            background: transparent;
+            font-size: 18px;
+        }
+
+        .profile-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .hamburger {
+            display: none;
+            border: none;
+            background: transparent;
+            font-size: 22px;
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .page-heading p {
+            color: #64748B;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        .kpi-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: #EEF2FF;
+            color: #4F46E5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .kpi-label {
+            color: #64748B;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 5px 0;
+        }
+
+        .kpi-change {
+            color: #16A34A;
+            font-size: 11px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .left-column {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .right-column {
+            min-width: 0;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .card-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .card-header a {
+            color: #4F46E5;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .chart-area {
+            height: 250px;
+            background: #F8FAFC;
+            border-radius: 8px;
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .traffic-chart {
+            height: 180px;
+            background: #F8FAFC;
+            border-radius: 8px;
+        }
+
+        .success {
+            color: #16A34A;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 450px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        th {
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        td {
+            color: #334155;
+        }
+
+        .status {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .delivered {
+            color: #16A34A;
+        }
+
+        .processing {
+            color: #D97706;
+        }
+
+        .shipped {
+            color: #4F46E5;
+        }
+
+        .cancelled {
+            color: #DC2626;
+        }
+
+        @media (max-width: 1023px) {
+            .sidebar {
+                width: 200px;
+                min-width: 200px;
+            }
+
+            .header {
+                padding: 0 24px;
+            }
+
+            .content {
+                padding: 24px;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-area {
+                width: 100%;
+            }
+
+            .header {
+                padding: 0 16px;
+            }
+
+            .hamburger {
+                display: block;
+                margin-right: 12px;
+            }
+
+            .search-box {
+                width: 150px;
+            }
+
+            .content {
+                padding: 20px 16px;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .bottom-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .left-column {
+                gap: 16px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                <span>AdminPro</span>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="nav-item active">
+                    <span>⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span>◈</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span>♙</span>
+                    <span>Users</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span>▣</span>
+                    <span>Orders</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span>◇</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span>⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar">A</div>
+
+                <div>
+                    <strong>Admin User</strong>
+                    <small>Admin</small>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <div class="main-area">
+
+            <header class="header">
+
+                <div class="header-left">
+
+                    <button class="hamburger">☰</button>
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" placeholder="Search...">
+                    </div>
+
+                </div>
+
+                <div class="header-right">
+
+                    <button class="header-icon">♧</button>
+
+                    <div class="profile-avatar">A</div>
+
+                </div>
+
+            </header>
+
+
+            <main class="content">
+
+                <div class="page-heading">
+                    <h1>Dashboard</h1>
+                    <p>Overview of your business performance</p>
+                </div>
+
+
+                <section class="kpi-grid">
+
+                    <div class="card">
+
+                        <div class="kpi-icon">₹</div>
+
+                        <div class="kpi-label">
+                            Total Revenue
+                        </div>
+
+                        <div class="kpi-value">
+                            ₹1,24,532
+                        </div>
+
+                        <div class="kpi-change">
+                            ↑ 12% from last month
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="kpi-icon">▣</div>
+
+                        <div class="kpi-label">
+                            Total Orders
+                        </div>
+
+                        <div class="kpi-value">
+                            892
+                        </div>
+
+                        <div class="kpi-change">
+                            ↑ 6% from last month
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="kpi-icon">♙</div>
+
+                        <div class="kpi-label">
+                            Active Users
+                        </div>
+
+                        <div class="kpi-value">
+                            3,521
+                        </div>
+
+                        <div class="kpi-change">
+                            ↑ 14% from last month
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="kpi-icon">◉</div>
+
+                        <div class="kpi-label">
+                            Conversion Rate
+                        </div>
+
+                        <div class="kpi-value">
+                            4.2%
+                        </div>
+
+                        <div class="kpi-change">
+                            ↑ 2% from last month
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section class="analytics-grid">
+
+                    <div class="left-column">
+
+                        <div class="card">
+
+                            <div class="card-header">
+                                <h2>Revenue Overview</h2>
+                                <a href="#">View all →</a>
+                            </div>
+
+                            <div class="chart-area"></div>
+
+                        </div>
+
+
+                        <div class="bottom-grid">
+
+                            <div class="card">
+
+                                <div class="card-header">
+                                    <h2>Traffic Overview</h2>
+                                    <span class="success">↑ 18%</span>
+                                </div>
+
+                                <div class="traffic-chart"></div>
+
+                            </div>
+
+
+                            <div class="card">
+
+                                <div class="card-header">
+                                    <h2>Top Products</h2>
+                                    <a href="#">View all →</a>
+                                </div>
+
+                                <div class="table-wrapper">
+
+                                    <table>
+
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Sales</th>
+                                                <th>Change</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+
+                                            <tr>
+                                                <td>Laptop Pro</td>
+                                                <td>2,450</td>
+                                                <td class="success">+12%</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Wireless Earbuds</td>
+                                                <td>1,890</td>
+                                                <td class="success">+8%</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Smart Watch</td>
+                                                <td>1,203</td>
+                                                <td class="success">+6%</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Backpack</td>
+                                                <td>902</td>
+                                                <td class="success">+4%</td>
+                                            </tr>
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="right-column">
+
+                        <div class="card">
+
+                            <div class="card-header">
+                                <h2>Recent Orders</h2>
+                                <a href="#">View all →</a>
+                            </div>
+
+                            <div class="table-wrapper">
+
+                                <table>
+
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr>
+                                            <td>Rahul Sharma</td>
+                                            <td>₹2,499</td>
+                                            <td class="status delivered">Delivered</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Priya Singh</td>
+                                            <td>₹4,099</td>
+                                            <td class="status processing">Processing</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Amit Kumar</td>
+                                            <td>₹1,299</td>
+                                            <td class="status shipped">Shipped</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Neha Gupta</td>
+                                            <td>₹2,799</td>
+                                            <td class="status delivered">Delivered</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Sunil Verma</td>
+                                            <td>₹1,499</td>
+                                            <td class="status cancelled">Cancelled</td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
