@@ -1,0 +1,424 @@
+
+
+:root {
+    --bg-page: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+
+    --text-primary: #0F172A;
+    --text-muted: #64748B;
+
+    --border-color: #CBD5E1;
+    --accent: #2563EB;
+}
+
+
+
+body.dark-theme {
+    --bg-page: #0B1120;
+    --bg-surface: #1E293B;
+    --bg-subtle: #0F172A;
+
+    --text-primary: #F8FAFC;
+    --text-muted: #94A3B8;
+
+    --border-color: #334155;
+    --accent: #3B82F6;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Google Sans', system-ui,
+                 -apple-system, sans-serif;
+
+    font-size: 16px;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+
+    min-height: 100vh;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+
+
+
+.app-container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 24px;
+
+    background-color: var(--bg-surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+    transition: background-color 0.25s ease;
+}
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 24px;
+}
+
+.app-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+
+    color: var(--text-primary);
+}
+
+button {
+    border: none;
+    cursor: pointer;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+
+
+#theme-toggle {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    padding: 8px 12px;
+}
+
+#theme-toggle:hover {
+    opacity: 0.8;
+}
+
+
+
+.task-form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-form input,
+.task-form select {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    padding: 10px 14px;
+
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.4;
+
+    outline: none;
+}
+
+.task-form input {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-form input::placeholder {
+    color: var(--text-muted);
+}
+
+.task-form input:focus,
+.task-form select:focus {
+    border-color: var(--accent);
+}
+
+
+/* Add Task Button */
+
+.task-form button {
+    background-color: var(--accent);
+    color: #FFFFFF;
+
+    padding: 11px 16px;
+    border-radius: 6px;
+
+    white-space: nowrap;
+}
+
+.task-form button:hover {
+    opacity: 0.85;
+}
+
+
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 16px;
+}
+
+.filter-btn {
+    background-color: transparent;
+    color: var(--text-muted);
+
+    padding: 7px 13px;
+    border-radius: 20px;
+}
+
+.filter-btn:hover {
+    background-color: var(--bg-subtle);
+}
+
+.filter-btn.active {
+    background-color: var(--accent);
+    color: #FFFFFF;
+}
+
+
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    background-color: var(--bg-subtle);
+
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--border-color);
+
+    border-radius: 6px;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        opacity 0.2s ease;
+}
+
+
+
+.task-item.priority-high {
+    border-left-color: #EF4444;
+}
+
+.task-item.priority-medium {
+    border-left-color: #F59E0B;
+}
+
+.task-item.priority-low {
+    border-left-color: #10B981;
+}
+
+
+
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.task-checkbox {
+    accent-color: var(--accent);
+    cursor: pointer;
+
+    width: 16px;
+    height: 16px;
+}
+
+.task-text {
+    color: var(--text-primary);
+
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+
+
+
+.task-item.completed {
+    opacity: 0.6;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+
+
+.priority-badge {
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    padding: 4px 8px;
+    border-radius: 12px;
+
+    white-space: nowrap;
+}
+
+
+
+.priority-badge.high {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+
+
+
+.priority-badge.medium {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+
+
+
+.priority-badge.low {
+    background-color: #D1FAE5;
+    color: #047857;
+}
+
+.delete-btn {
+    background: transparent;
+    color: var(--text-muted);
+
+    font-size: 17px;
+    padding: 2px 5px;
+}
+
+.delete-btn:hover {
+    color: #EF4444;
+}
+
+
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+    padding-top: 14px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+#task-counter {
+    color: var(--text-muted);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#clear-completed {
+    background: transparent;
+    color: var(--accent);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#clear-completed:hover {
+    text-decoration: underline;
+}
+
+
+
+.edit-input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 5px 8px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+
+    outline: none;
+}
+
+
+
+@media (max-width: 500px) {
+
+    .app-container {
+        margin: 15px 10px;
+        padding: 16px;
+    }
+
+    .app-header h1 {
+        font-size: 22px;
+    }
+
+    .task-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .task-form input,
+    .task-form select,
+    .task-form button {
+        width: 100%;
+    }
+
+    .task-item {
+        padding: 10px;
+    }
+
+    .app-footer {
+        gap: 10px;
+    }
+}
